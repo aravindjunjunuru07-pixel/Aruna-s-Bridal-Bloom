@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/home/index.html", "permanent": true },
+    { "source": "/home", "destination": "/home/index.html", "permanent": true },
+    { "source": "/package", "destination": "/package/index.html", "permanent": true },
+    { "source": "/profile", "destination": "/profile/index.html", "permanent": true },
+    { "source": "/admin", "destination": "/admin/index.html", "permanent": true },
+    { "source": "/authentication", "destination": "/authentication/login.html", "permanent": true }
+  ]
+}
