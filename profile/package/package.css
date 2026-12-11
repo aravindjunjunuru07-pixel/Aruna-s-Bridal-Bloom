@@ -1,0 +1,621 @@
+/* ==========================================================================
+   Aruna's Bridal Bloom — Dedicated Makeup Detail Page Stylesheet
+   Strict Lamora Editorial Theme: 0px sharp geometry, #ffffff / #F7F4EF
+   ========================================================================== */
+
+.detail-main {
+  padding-top: 108px;
+}
+
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-bottom: 24px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-breadcrumb a:hover {
+  color: var(--color-ink-primary);
+}
+
+.detail-breadcrumb span:last-child {
+  color: var(--color-ink-primary);
+}
+
+.detail-error-box {
+  border: 1px solid var(--color-border);
+  padding: 56px 24px;
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+/* 2-Column Editorial Detail Split */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 54px;
+  align-items: start;
+  margin-bottom: var(--section-gap);
+}
+
+/* Gallery Column */
+.detail-gallery {
+  position: sticky;
+  top: 108px;
+}
+
+.detail-main-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-studio-photo);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.detail-main-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-primary);
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.gallery-nav-btn:hover {
+  background: var(--color-ink-primary);
+  color: var(--color-ink-inverse);
+  border-color: var(--color-ink-primary);
+}
+
+.gallery-nav-btn--prev {
+  left: 14px;
+}
+
+.gallery-nav-btn--next {
+  right: 14px;
+}
+
+.detail-thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.detail-thumb-btn {
+  width: 78px;
+  height: 98px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--bg-studio-photo);
+  flex-shrink: 0;
+  overflow: hidden;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.detail-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-thumb-btn.is-active,
+.detail-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--color-ink-primary);
+}
+
+/* Info & Booking Column */
+.detail-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.detail-category-tag {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.detail-rating-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-ink-primary);
+}
+
+.detail-stars-coral {
+  color: var(--color-accent-coral);
+  letter-spacing: 2px;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  line-height: 50px;
+  color: var(--color-ink-primary);
+  margin-bottom: 16px;
+}
+
+.detail-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.detail-price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.detail-price {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--color-ink-primary);
+}
+
+.detail-orig-price {
+  font-size: 16px;
+  color: var(--color-ink-muted);
+}
+
+.avail-pill {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+}
+
+.avail-pill--available {
+  color: var(--color-accent-teal);
+  border-color: var(--color-accent-teal);
+  background: #f2fbf9;
+}
+
+.avail-pill--limited {
+  color: #8c5a18;
+  border-color: var(--color-accent-gold);
+  background: var(--bg-warm-band);
+}
+
+.avail-pill--unavailable {
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background: #fef3f2;
+}
+
+.detail-meta-bar {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  margin-bottom: 14px;
+}
+
+.detail-description {
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--color-ink-muted);
+}
+
+.detail-specs {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 0;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-spec-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.detail-spec-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-primary);
+  font-weight: 500;
+}
+
+.detail-spec-val {
+  color: var(--color-ink-muted);
+}
+
+.detail-inclusions-wrap {
+  margin-bottom: 26px;
+}
+
+.detail-subhead {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  margin-bottom: 10px;
+}
+
+.detail-inclusions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-inclusions li {
+  font-size: 15px;
+  color: var(--color-ink-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.detail-inclusions li::before {
+  content: "✦";
+  color: var(--color-accent-gold);
+  font-size: 12px;
+  line-height: 24px;
+}
+
+/* Booking Box */
+.detail-booking-box {
+  border: 1px solid var(--color-border);
+  background: var(--bg-studio-photo);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-booking-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.detail-booking-feedback {
+  font-size: 14px;
+  min-height: 20px;
+  color: var(--color-accent-teal);
+}
+
+.detail-cta-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.detail-book-btn {
+  width: 100%;
+  height: 50px;
+}
+
+.detail-save-btn {
+  height: 50px;
+  padding: 0 22px;
+}
+
+/* Reviews & Ratings Section (#F7F4EF Warm Cream Surface) */
+.reviews-band {
+  background-color: var(--bg-warm-band);
+  padding: 76px 0;
+  margin-bottom: var(--section-gap);
+}
+
+.reviews-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.rating-summary-card {
+  background: var(--bg-page);
+  border: 1px solid var(--color-border);
+  padding: 28px;
+  position: sticky;
+  top: 108px;
+}
+
+.rating-big-score {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 56px;
+  color: var(--color-ink-primary);
+}
+
+.rating-big-stars {
+  color: var(--color-accent-coral);
+  font-size: 18px;
+  letter-spacing: 3px;
+  margin: 6px 0 4px;
+}
+
+.rating-total-count {
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  margin-bottom: 22px;
+}
+
+.rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color-ink-primary);
+}
+
+.rating-bar-track {
+  height: 4px;
+  background: var(--color-progress-track);
+  position: relative;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  background: var(--color-ink-primary);
+}
+
+.reviews-content-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.write-review-card {
+  background: var(--bg-page);
+  border: 1px solid var(--color-border);
+  padding: 26px;
+}
+
+.panel-heading {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 32px;
+}
+
+.review-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.review-form-full {
+  grid-column: 1 / -1;
+}
+
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+}
+
+.star-pick-btn {
+  background: transparent;
+  border: 0;
+  font-size: 24px;
+  padding: 2px 4px;
+  color: var(--color-progress-track);
+  transition: color 0.15s ease;
+}
+
+.star-pick-btn.is-on {
+  color: var(--color-accent-coral);
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.review-card {
+  background: var(--bg-page);
+  border: 1px solid var(--color-border);
+  padding: 26px;
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.review-card__stars {
+  color: var(--color-accent-coral);
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.review-card__date {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.review-card__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--color-ink-primary);
+  margin-bottom: 8px;
+}
+
+.review-card__quote {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-ink-muted);
+}
+
+.review-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+}
+
+.review-card__author {
+  font-weight: 500;
+  color: var(--color-ink-primary);
+}
+
+.review-card__tone {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-muted);
+}
+
+/* Related Section */
+.related-section {
+  margin-bottom: var(--section-gap);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1199px) {
+  .detail-main {
+    padding-top: 86px;
+  }
+  .detail-grid {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 991px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-gallery {
+    position: static;
+  }
+  .reviews-layout {
+    grid-template-columns: 1fr;
+  }
+  .rating-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .detail-main {
+    padding-top: 84px;
+  }
+  .detail-breadcrumb {
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .detail-grid {
+    gap: 24px;
+    margin-bottom: var(--section-gap-mobile);
+  }
+  .detail-thumb-btn {
+    width: 64px;
+    height: 80px;
+  }
+  .gallery-nav-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+  .detail-title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .detail-spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .detail-booking-box {
+    padding: 18px 16px;
+  }
+  .detail-booking-row,
+  .review-form-grid,
+  .detail-cta-row {
+    grid-template-columns: 1fr;
+  }
+  .reviews-band {
+    padding: 46px 0;
+    margin-bottom: var(--section-gap-mobile);
+  }
+  .rating-summary-card,
+  .write-review-card,
+  .review-card {
+    padding: 20px 16px;
+  }
+  .review-card__title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .related-section {
+    margin-bottom: var(--section-gap-mobile);
+  }
+}

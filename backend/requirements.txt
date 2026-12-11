@@ -1,0 +1,9 @@
+Flask==3.0.3
+Flask-Cors==5.0.0
+gunicorn==23.0.0
+itsdangerous==2.2.0
+requests==2.32.4
+Werkzeug==3.0.6
+python-dotenv==1.2.4
+cloudinary==1.47.0
+segno==1.6.6

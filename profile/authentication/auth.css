@@ -1,0 +1,578 @@
+/* ==========================================================================
+   Authentication Pages — Centralized Clean Editorial Boxes
+   Matches Lamora 0px architectural geometry, #ffffff / #F7F4EF, Gilda + Jost
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+}
+
+/* Minimal Editorial Top Bar */
+.auth-header {
+  height: 84px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--bg-page);
+  display: flex;
+  align-items: center;
+}
+
+.auth-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.auth-header__brand {
+  color: var(--color-ink-primary);
+}
+
+.auth-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.auth-header__link {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  position: relative;
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+.auth-header__link:hover,
+.auth-header__link.is-active {
+  color: var(--color-ink-primary);
+}
+
+.auth-header__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-ink-primary);
+}
+
+/* Centered Main Area with subtle warm cream backdrop */
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-warm-band) 0%,
+    var(--bg-warm-band) 55%,
+    var(--bg-page) 55%,
+    var(--bg-page) 100%
+  );
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--color-border);
+  padding: 48px 42px;
+}
+
+.auth-card--wide {
+  max-width: 640px;
+}
+
+.auth-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 12px;
+}
+
+.auth-card__sparkle {
+  color: var(--color-accent-gold);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.auth-card__title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 44px;
+  color: var(--color-ink-primary);
+  margin-bottom: 10px;
+}
+
+.auth-card__subtitle {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--color-ink-muted);
+  margin: 0 0 32px;
+}
+
+/* Form Layout */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.label-row .form-label {
+  margin-bottom: 0;
+}
+
+.help-trigger-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.help-trigger-btn:hover {
+  color: var(--color-ink-primary);
+}
+
+.input-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-password-wrap .form-input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 46px;
+  width: 46px;
+  background: transparent;
+  border: 0;
+  color: var(--color-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  color: var(--color-ink-primary);
+}
+
+/* Skin Tone Visual Swatch Selector */
+.skin-tone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.skin-tone-option {
+  position: relative;
+}
+
+.skin-tone-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skin-tone-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-page);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skin-tone-card:hover {
+  border-color: #b8b8be;
+}
+
+.skin-tone-option input:checked + .skin-tone-card {
+  border-color: var(--color-ink-primary);
+  background-color: var(--bg-warm-band);
+}
+
+.skin-swatch {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.skin-tone-name {
+  font-size: 13px;
+  color: var(--color-ink-primary);
+  line-height: 1.2;
+}
+
+/* Undertone Chips */
+.undertone-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.undertone-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.undertone-chip span {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.undertone-chip input:checked + span {
+  background-color: var(--color-ink-primary);
+  border-color: var(--color-ink-primary);
+  color: var(--color-ink-inverse);
+}
+
+/* Home Address & GPS Location Picker Card */
+.location-card-box {
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-warm-band);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.location-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.location-gps-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.location-gps-btn {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.location-map-preview {
+  border: 1px solid var(--color-border);
+  background: var(--bg-page);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.location-map-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--color-ink-primary);
+}
+
+.location-map-meta a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.location-map-frame {
+  width: 100%;
+  height: 190px;
+  border: 1px solid var(--color-border);
+  display: block;
+}
+
+/* Alerts & Inline Feedback */
+.auth-alert {
+  padding: 13px 16px;
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  line-height: 20px;
+  display: none;
+}
+
+.auth-alert.is-visible {
+  display: block;
+}
+
+.auth-alert--error {
+  border-color: var(--color-error);
+  background-color: #fef3f2;
+  color: var(--color-error);
+}
+
+.auth-alert--success {
+  border-color: var(--color-accent-teal);
+  background-color: #f0fdfa;
+  color: var(--color-accent-teal);
+}
+
+.form-input.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--color-error) !important;
+  background-color: #fef3f2;
+}
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.field-hint.is-error {
+  color: var(--color-error);
+}
+
+.field-hint.is-ok {
+  color: var(--color-accent-teal);
+}
+
+/* Submit & Footer Switch */
+.auth-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+}
+
+.auth-card__divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--color-border);
+  margin: 28px 0 22px;
+}
+
+.auth-card__switch {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  margin: 0;
+}
+
+.auth-card__switch a {
+  color: var(--color-ink-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Login Help Bar */
+.auth-help-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--bg-warm-band);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.auth-help-bar .btn {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 11px;
+}
+
+/* Forgot Password Help Modal */
+.help-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.help-modal-backdrop.is-open {
+  display: flex;
+}
+
+.help-modal {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--color-border);
+  padding: 36px 34px;
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.help-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  background: var(--bg-page);
+  color: var(--color-ink-primary);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.help-modal__close:hover {
+  background-color: var(--color-ink-primary);
+  color: var(--color-ink-inverse);
+}
+
+.help-modal__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  margin-bottom: 8px;
+}
+
+.help-modal__desc {
+  font-size: 14px;
+  color: var(--color-ink-muted);
+  margin: 0 0 22px;
+}
+
+.help-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--color-border);
+  margin-bottom: 22px;
+}
+
+.help-tab-btn {
+  height: 40px;
+  background: var(--bg-page);
+  border: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.help-tab-btn.is-active {
+  background-color: var(--bg-tab-active);
+  color: var(--color-ink-primary);
+}
+
+.help-panel {
+  display: none;
+}
+
+.help-panel.is-active {
+  display: block;
+}
+
+.concierge-note {
+  margin-top: 18px;
+  padding: 14px;
+  background-color: var(--bg-warm-band);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.concierge-note strong {
+  color: var(--color-ink-primary);
+  font-weight: 500;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+  .auth-header {
+    height: 68px;
+  }
+  .auth-header__nav {
+    gap: 14px;
+  }
+  .auth-header__link {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+  }
+  .auth-header__link.hide-xs {
+    display: none;
+  }
+  .auth-main {
+    padding: 32px 16px 48px;
+  }
+  .auth-card {
+    padding: 32px 22px;
+  }
+  .auth-card__title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .skin-tone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .auth-help-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .help-modal {
+    padding: 28px 20px;
+  }
+}

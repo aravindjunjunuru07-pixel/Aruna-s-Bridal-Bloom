@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Aruna's Bridal Bloom — Shared 20% Advance UPI QR Booking & My Bookings UI
+   Lamora Editorial Design System (0px radius, hairline borders, crisp contrasts)
+   ========================================================================== */
+
+.booking-step-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.booking-breakdown-card {
+  border: 1px solid var(--color-border);
+  background: var(--bg-warm-band);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.booking-breakdown-row--highlight {
+  color: var(--color-ink-primary);
+  font-weight: 500;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-border);
+}
+
+.booking-nonref-callout {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-error);
+  background: #fef3f2;
+  border: 1px solid #f7d4d1;
+  padding: 9px 12px;
+}
+
+.slot-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.slot-pill--unavailable {
+  opacity: 0.5;
+  background: var(--bg-studio-photo) !important;
+  color: var(--color-ink-muted) !important;
+  border-style: dashed !important;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.slot-pill-sub {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.slot-availability-hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-ink-muted);
+  margin-top: 6px;
+}
+
+.slot-availability-hint.is-warn {
+  color: var(--color-error);
+}
+
+/* Inline Auth Gate */
+.booking-auth-gate {
+  border: 1px solid var(--color-border);
+  background: var(--bg-warm-band);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-auth-gate__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.booking-auth-gate__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--color-ink-primary);
+}
+
+/* Step 2: UPI QR & Transaction ID Card */
+.booking-qr-card {
+  border: 1px solid var(--color-ink-primary);
+  background: var(--bg-page);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.booking-qr-frame {
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.booking-qr-img {
+  width: 146px;
+  height: 146px;
+  object-fit: contain;
+  display: block;
+}
+
+.booking-qr-caption {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.booking-upi-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-upi-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--bg-studio-photo);
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--color-ink-primary);
+}
+
+.booking-upi-id-text {
+  font-family: monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.booking-copy-btn {
+  border: 1px solid var(--color-ink-primary);
+  background: var(--bg-page);
+  color: var(--color-ink-primary);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.booking-copy-btn:hover {
+  background: var(--color-ink-primary);
+  color: var(--color-ink-inverse);
+}
+
+.booking-back-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  align-self: flex-start;
+}
+
+.booking-back-link:hover {
+  color: var(--color-ink-primary);
+}
+
+.booking-address-summary {
+  border: 1px solid var(--color-border);
+  background: var(--bg-warm-band);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-address-summary__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.booking-address-summary__title {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.booking-address-summary__edit {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--color-ink-primary);
+}
+
+.booking-policy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--color-ink-primary);
+  cursor: pointer;
+}
+
+.booking-policy-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #000000;
+}
+
+.booking-receipt-card {
+  border: 1px solid var(--color-accent-teal);
+  background: #f2fbf9;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-receipt-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--color-ink-primary);
+}
+
+/* My Bookings Modal */
+.my-bookings-modal {
+  max-width: 680px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.my-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  max-height: 62vh;
+  padding-right: 2px;
+}
+
+.my-booking-item {
+  border: 1px solid var(--color-border);
+  background: var(--bg-page);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.my-booking-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.my-booking-ref {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.my-booking-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--color-ink-primary);
+}
+
+.booking-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+}
+
+.booking-status-pill--pending {
+  background: #fff9ec;
+  color: #8c5a18;
+  border-color: var(--color-accent-gold);
+}
+
+.booking-status-pill--processing {
+  background: #fff4e5;
+  color: #9a5400;
+  border-color: #f0b768;
+}
+
+.booking-status-pill--confirmed {
+  background: #f2fbf9;
+  color: var(--color-accent-teal);
+  border-color: var(--color-accent-teal);
+}
+
+.booking-status-pill--completed {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.booking-status-pill--failed,
+.booking-status-pill--cancelled {
+  background: #fef3f2;
+  color: var(--color-error);
+  border-color: #f3c4c0;
+}
+
+.my-booking-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  font-size: 13px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.my-booking-meta-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.my-booking-note {
+  font-size: 13px;
+  padding: 8px 10px;
+  background: var(--bg-warm-band);
+  color: var(--color-ink-primary);
+}
+
+.header-my-bookings-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+}
+
+@media (max-width: 767px) {
+  .booking-qr-card {
+    grid-template-columns: 1fr;
+  }
+  .booking-qr-frame {
+    padding: 12px;
+  }
+  .my-booking-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-my-bookings-btn {
+    display: none;
+  }
+}

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Admin CMS — Aruna's Bridal Bloom</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png" />
+  <link rel="icon" type="image/jpeg" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Gilda+Display&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/booking-widget.css" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+
+  <!-- Top Admin Header -->
+  <header class="admin-header">
+    <div class="container-wide admin-header__inner">
+      <div class="admin-header__left">
+        <a href="../home/index.html" class="brand-wordmark" aria-label="Aruna's Bridal Bloom">
+          <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="38" height="38" />
+          <span class="brand-wordmark__text">
+            <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+            <span class="brand-wordmark__sub">Studio Admin &middot; Media &amp; Slots CMS</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="admin-header__right">
+        <span id="admin-user-badge" class="status-pill status-pill--ok" hidden></span>
+        <span id="cloudinary-status-pill" class="status-pill status-pill--warn" hidden>Checking Cloudinary...</span>
+        <button type="button" id="refresh-admin-btn" class="btn btn-outline-dark admin-btn-sm" hidden>Refresh</button>
+        <button type="button" id="admin-signout-btn" class="btn btn-outline-dark admin-btn-sm" hidden>Sign Out</button>
+        <a href="../home/index.html" class="btn btn-primary admin-btn-sm" target="_blank" rel="noopener">View Live Site &#8599;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Config Alert Banner (shown if Cloudinary keys are missing in .env) -->
+  <div id="cloudinary-env-banner" class="env-banner" hidden>
+    <div class="container-wide env-banner__inner">
+      <div>
+        <strong>Cloudinary upload keys are empty in <code>.env</code>.</strong>
+        <span>
+          Add <code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code>, and <code>CLOUDINARY_API_SECRET</code>
+          to <code>.env</code> and restart Flask to enable cloud image uploads. You can still edit names, prices,
+          details, availability, and add/delete slots right now.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Notification -->
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+  <!-- Admin Login Gate (Verified against Firebase RTDB /admin/username & /admin/password) -->
+  <main id="admin-login-screen" class="admin-login-screen">
+    <section class="admin-login-card" aria-labelledby="admin-login-heading">
+      <div class="admin-login-brand">
+        <img src="../assets/images/icon-512.png" alt="Aruna's Bridal Bloom Logo" class="admin-login-logo" width="54" height="54" />
+        <div>
+          <p class="admin-login-eyebrow">Studio Owner Access</p>
+          <h1 id="admin-login-heading" class="admin-login-title">Admin Portal Sign In</h1>
+        </div>
+      </div>
+
+      <p class="admin-login-sub">
+        Sign in with the studio administrator username and password stored in Firebase RTDB (<code>/admin</code>) to manage slots, bookings, UPI QR rules, and media.
+      </p>
+
+      <div id="admin-login-alert" class="admin-login-alert" role="alert" hidden></div>
+
+      <form id="admin-login-form" class="admin-login-form" novalidate>
+        <div class="admin-field">
+          <label for="admin-username" class="form-label">Admin Username</label>
+          <input id="admin-username" name="username" type="text" class="form-input" autocomplete="username" placeholder="Enter admin username" required />
+        </div>
+        <div class="admin-field">
+          <label for="admin-password" class="form-label">Admin Password</label>
+          <div class="admin-pw-wrap">
+            <input id="admin-password" name="password" type="password" class="form-input" autocomplete="current-password" placeholder="Enter admin password" required />
+            <button type="button" id="admin-pw-toggle" class="admin-pw-toggle" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <button type="submit" id="admin-login-btn" class="btn btn-primary admin-login-submit">Sign In to Studio CMS</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Admin Shell: Grouped Sidebar + Dedicated Workspaces -->
+  <div id="admin-shell" class="container-wide admin-shell" hidden>
+    <aside class="admin-sidebar" aria-label="Admin sections" id="admin-section-tabs">
+      <div class="admin-nav-group">
+        <div class="admin-nav-group__label">Studio Operations</div>
+        <div class="admin-nav-group__items">
+          <button type="button" class="admin-nav-item" data-section="slots_schedule">
+            <span>Slots with Users</span>
+            <span class="tab-count" id="schedule-tab-count">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="bookings">
+            <span>Bookings &amp; Payments</span>
+            <span class="tab-count" id="bookings-tab-count">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="users">
+            <span>Registered Users</span>
+            <span class="tab-count" id="users-tab-count">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="qr_settings">
+            <span>UPI QR &amp; Rules</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-nav-group">
+        <div class="admin-nav-group__label">Dynamic Makeup Cards</div>
+        <div class="admin-nav-group__items">
+          <button type="button" class="admin-nav-item is-active" data-section="packages">
+            <span>Makeup Packages</span>
+            <span class="tab-count" data-count="packages">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="detail_page">
+            <span>Detail Page Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-nav-group">
+        <div class="admin-nav-group__label">Homepage Sections</div>
+        <div class="admin-nav-group__items">
+          <button type="button" class="admin-nav-item" data-section="hero_slides">
+            <span>Hero Slides</span>
+            <span class="tab-count" data-count="hero_slides">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="categories">
+            <span>Categories</span>
+            <span class="tab-count" data-count="categories">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="lookbook">
+            <span>Lookbook &amp; Pins</span>
+            <span class="tab-count" data-count="lookbook_hotspots">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="split_showcase">
+            <span>Bridal Edit</span>
+            <span class="tab-count" data-count="split_showcase">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="testimonials">
+            <span>Happy Brides</span>
+            <span class="tab-count" data-count="testimonials">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="journal">
+            <span>Journal</span>
+            <span class="tab-count" data-count="journal">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="inspired_gallery">
+            <span>Get Inspired</span>
+            <span class="tab-count" data-count="inspired_gallery">0</span>
+          </button>
+          <button type="button" class="admin-nav-item" data-section="marquee">
+            <span>Marquee</span>
+            <span class="tab-count" data-count="marquee">0</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace (Strictly One Section Active at a Time) -->
+    <main class="admin-workspace">
+      <div class="admin-toolbar">
+        <div>
+          <h1 id="section-title" class="admin-section-title">Makeup Packages</h1>
+          <p id="section-subtitle" class="admin-section-sub">
+            Manage package photos (Main + Hover), names, durations, prices, badges, and slot availability.
+          </p>
+        </div>
+        <div class="admin-toolbar__actions">
+          <div id="package-filter-pills" class="filter-pills">
+            <button type="button" class="filter-pill is-active" data-pkg-filter="all">All</button>
+            <button type="button" class="filter-pill" data-pkg-filter="bridal">Bridal</button>
+            <button type="button" class="filter-pill" data-pkg-filter="party">Party</button>
+            <button type="button" class="filter-pill" data-pkg-filter="airbrush">HD &amp; Airbrush</button>
+          </div>
+          <div id="booking-filter-pills" class="filter-pills" style="display:none;">
+            <button type="button" class="filter-pill is-active" data-bk-filter="all">All</button>
+            <button type="button" class="filter-pill" data-bk-filter="pending_verification">Pending</button>
+            <button type="button" class="filter-pill" data-bk-filter="processing">Processing</button>
+            <button type="button" class="filter-pill" data-bk-filter="confirmed">Confirmed</button>
+            <button type="button" class="filter-pill" data-bk-filter="completed">Completed</button>
+            <button type="button" class="filter-pill" data-bk-filter="closed">Failed / Cancelled</button>
+          </div>
+          <button type="button" id="add-slot-btn" class="btn btn-primary">+ Add Extra Slot</button>
+        </div>
+      </div>
+
+      <!-- 1. Slots with Users (Single-Artist Daily Timeline & Matrix) -->
+      <section id="slots-schedule-panel" class="bookings-admin-panel" hidden>
+        <div class="schedule-topbar">
+          <div class="schedule-date-controls">
+            <div>
+              <label class="form-label" for="sched-date-input">Inspect Date</label>
+              <input id="sched-date-input" type="date" class="form-input" />
+            </div>
+            <div class="schedule-chips-wrap">
+              <span class="form-label">Active Booking Dates</span>
+              <div id="sched-dates-chips" class="schedule-date-chips"></div>
+            </div>
+          </div>
+          <button type="button" id="toggle-manual-assign-btn" class="btn btn-primary">+ Assign Slot to User</button>
+        </div>
+
+        <form id="manual-assign-form" class="lookbook-meta-form" style="max-width:100%;" hidden>
+          <div class="field-label-row">
+            <h2 class="panel-heading">Assign / Reserve Single-Artist Slot</h2>
+            <button type="button" id="close-manual-assign-btn" class="btn btn-outline-dark admin-btn-sm">Close</button>
+          </div>
+          <div class="slot-form-fields">
+            <div class="field-group">
+              <label class="form-label" for="ma-user-select">Select Registered User (Optional)</label>
+              <select id="ma-user-select" class="form-select">
+                <option value="">-- Enter Walk-in Client Manually --</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-pkg-select">Makeup Package</label>
+              <select id="ma-pkg-select" class="form-select" required></select>
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-date">Appointment Date</label>
+              <input id="ma-date" type="date" class="form-input" required />
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-time">Time Slot (e.g., 10:00 AM)</label>
+              <input id="ma-time" type="text" class="form-input" placeholder="10:00 AM" value="10:00 AM" required />
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-client-name">Client Full Name *</label>
+              <input id="ma-client-name" type="text" class="form-input" placeholder="e.g., Divya Reddy" required />
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-client-phone">Client Phone</label>
+              <input id="ma-client-phone" type="tel" class="form-input" placeholder="+91 98490 00000" />
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-client-email">Client Email (Optional)</label>
+              <input id="ma-client-email" type="email" class="form-input" placeholder="client@example.com" />
+            </div>
+            <div class="field-group">
+              <label class="form-label" for="ma-status">Advance / Slot Status</label>
+              <select id="ma-status" class="form-select">
+                <option value="confirmed">Confirmed (20% Advance Verified)</option>
+                <option value="pending_verification">Pending Verification</option>
+                <option value="completed">Completed (Fully Paid)</option>
+              </select>
+            </div>
+            <div class="field-group field-full">
+              <label class="form-label" for="ma-note">Studio / Preparation Note</label>
+              <input id="ma-note" type="text" class="form-input" placeholder="Trial, draping, or cash advance note..." />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="submit" class="btn btn-primary">Confirm &amp; Lock Slot</button>
+          </div>
+        </form>
+
+        <div>
+          <h2 class="panel-heading" style="margin-bottom:12px;">Occupied Time Slots &amp; Assigned Clients (<span id="sched-date-label">Today</span>)</h2>
+          <div id="sched-timeline-list" class="admin-bookings-list"></div>
+        </div>
+
+        <div>
+          <h2 class="panel-heading" style="margin-bottom:6px;">All Packages Slot Availability Matrix</h2>
+          <p class="ratio-subnote" style="margin-bottom:14px;">Click any open green slot pill below to prefill and assign it to a user.</p>
+          <div id="sched-matrix-grid" class="sched-matrix-grid"></div>
+        </div>
+      </section>
+
+      <!-- 2. Bookings & 20% Advance Verification Panel -->
+      <section id="bookings-admin-panel" class="bookings-admin-panel" hidden>
+        <div id="booking-stats-grid" class="booking-stats-grid"></div>
+
+        <div class="booking-filter-bar">
+          <input id="booking-search-input" type="search" class="form-input" placeholder="Search by client name, phone, booking ref, or Transaction ID / UTR..." />
+          <input id="booking-date-filter" type="date" class="form-input" aria-label="Filter by date" />
+          <button type="button" id="clear-booking-filters-btn" class="btn btn-outline-dark admin-btn-sm">Reset</button>
+        </div>
+
+        <div id="admin-bookings-list" class="admin-bookings-list" aria-live="polite"></div>
+      </section>
+
+      <!-- 3. Registered Users Panel -->
+      <section id="users-admin-panel" class="bookings-admin-panel" hidden>
+        <div id="users-stats-grid" class="booking-stats-grid"></div>
+
+        <div class="users-filter-bar">
+          <input id="user-search-input" type="search" class="form-input" placeholder="Search registered users by name, email, phone, skin tone, or undertone..." />
+        </div>
+
+        <div id="admin-users-list" class="admin-users-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- 4. Dedicated UPI QR & Advance Settings Panel -->
+      <section id="qr-settings-panel" class="bookings-admin-panel" hidden>
+        <div class="qr-settings-layout">
+          <form id="booking-settings-form" class="lookbook-meta-form" style="max-width:100%;">
+            <h2 class="panel-heading" style="margin-bottom:14px;">Merchant UPI QR &amp; Booking Rules</h2>
+            <div class="slot-form-fields">
+              <div class="field-group">
+                <label class="form-label" for="bs-upi-id">Merchant UPI ID (VPA)</label>
+                <input id="bs-upi-id" type="text" class="form-input" placeholder="e.g., arunabloom@okicici" />
+              </div>
+              <div class="field-group">
+                <label class="form-label" for="bs-upi-name">Payee Display Name</label>
+                <input id="bs-upi-name" type="text" class="form-input" placeholder="Aruna's Bridal Bloom" />
+              </div>
+              <div class="field-group">
+                <label class="form-label" for="bs-advance-pct">Online Advance (%)</label>
+                <input id="bs-advance-pct" type="number" min="1" max="100" class="form-input" value="20" />
+              </div>
+              <div class="field-group">
+                <label class="form-label" for="bs-buffer-mins">Artist Buffer Between Slots (Mins)</label>
+                <input id="bs-buffer-mins" type="number" min="0" max="180" class="form-input" value="10" />
+              </div>
+              <div class="field-group field-full">
+                <div class="field-label-row">
+                  <label class="form-label">Merchant UPI QR Image (Optional)</label>
+                  <span class="ratio-badge">1:1 Square &middot; 600&times;600 px</span>
+                </div>
+                <p class="ratio-subnote">Upload your bank/GPay/PhonePe/Paytm static QR image. Leave blank to auto-generate a scannable dynamic UPI QR locked to the exact 20% advance amount.</p>
+                <div class="upload-inline-row">
+                  <input id="bs-qr-url" type="text" class="form-input" readonly placeholder="Auto-filled by Upload QR (leave blank for auto QR)" />
+                  <label class="btn btn-outline-dark admin-upload-btn">
+                    Upload QR
+                    <input type="file" id="bs-qr-file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+                  </label>
+                  <button type="button" id="bs-qr-clear" class="btn btn-outline-dark admin-upload-btn">Clear</button>
+                </div>
+                <input type="hidden" id="bs-qr-pid" />
+              </div>
+              <div class="field-group field-full">
+                <label class="form-label" for="bs-test-qr-amount">Testing QR Amount Override (₹ — Leave 0 for Normal %)</label>
+                <input id="bs-test-qr-amount" type="number" min="0" max="100000" class="form-input" value="0" placeholder="0 = Normal percentage calculation (e.g., set 1 for ₹1 payment testing)" />
+                <p class="ratio-subnote" style="margin-top:4px;">For live UPI testing, set to <strong>1</strong> or <strong>10</strong> and Save so both the Admin QR and live Checkout QR request that exact test rupee amount. Reset to <strong>0</strong> before launch.</p>
+              </div>
+              <div class="field-group field-full">
+                <label class="form-label" for="bs-nonref-note">Non-Refundable Advance Notice</label>
+                <input id="bs-nonref-note" type="text" class="form-input" />
+              </div>
+              <div class="field-group field-full">
+                <label class="form-label" for="bs-instructions">Payment Instructions (shown in Checkout)</label>
+                <textarea id="bs-instructions" class="form-input admin-textarea" rows="3"></textarea>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+              <button type="submit" class="btn btn-primary">Save UPI QR &amp; Rules</button>
+            </div>
+          </form>
+
+          <aside class="qr-live-preview-card">
+            <div class="modal-eyebrow">LIVE CHECKOUT PREVIEW</div>
+            <h3 class="panel-heading" style="margin-bottom:6px;">What Clients See</h3>
+            <p class="ratio-subnote" style="margin-bottom:12px;">Adjust QR preview / test rupee amount below or preview ₹18,500 bridal calculation:</p>
+
+            <div class="qr-adjust-box">
+              <label class="form-label" for="bs-preview-qr-amount" style="margin-bottom:6px;">Adjustable Auto QR Amount (₹)</label>
+              <div class="qr-adjust-input-row">
+                <input id="bs-preview-qr-amount" type="number" min="1" max="100000" class="form-input" value="3700" />
+                <button type="button" id="bs-apply-test-override-btn" class="btn btn-outline-dark admin-btn-sm">Apply to Checkout</button>
+              </div>
+              <div class="qr-preset-pills">
+                <button type="button" class="qr-preset-pill" data-qr-preset="1">₹1 Test</button>
+                <button type="button" class="qr-preset-pill" data-qr-preset="5">₹5 Test</button>
+                <button type="button" class="qr-preset-pill" data-qr-preset="10">₹10 Test</button>
+                <button type="button" class="qr-preset-pill" data-qr-preset="auto">Auto % (₹3,700)</button>
+              </div>
+            </div>
+
+            <div class="qr-preview-frame">
+              <img id="admin-qr-preview-img" src="/api/bookings/qr.svg?amount=3700" alt="Live UPI QR Preview" />
+            </div>
+            <div id="admin-qr-preview-upi" class="qr-preview-upi">arunabloom@upi</div>
+            <div id="admin-qr-preview-split" class="qr-preview-split">20% Advance: ₹3,700 &middot; 80% Offline: ₹14,800</div>
+            <div id="admin-qr-override-badge" class="admin-qr-override-badge" hidden></div>
+            <div style="margin-top:12px;">
+              <a id="admin-qr-upi-link" href="#" class="btn btn-outline-dark admin-btn-sm" style="width:100%;">Open UPI App (₹3,700) &#8599;</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 5. Detail Page Settings Panel (visible ONLY on Detail Page Settings section) -->
+      <section id="detail-page-panel" class="lookbook-meta-panel" hidden>
+        <form id="detail-page-meta-form" class="lookbook-meta-form" style="max-width:100%;">
+          <div class="field-label-row">
+            <div>
+              <h2 class="panel-heading">Separate Makeup Detail Page &mdash; Global Settings</h2>
+              <p class="ratio-subnote" style="margin-top:4px;">
+                Customize shared labels, booking venues, and review controls across every <code>/package/</code> page. To edit a specific makeup's description, inclusions, or gallery photos, switch to <strong>Makeup Packages</strong> in the sidebar.
+              </p>
+            </div>
+            <a href="../package/index.html?id=pkg-bridal-1" target="_blank" rel="noopener" class="btn btn-outline-dark admin-btn-sm">Preview Detail Page &#8599;</a>
+          </div>
+
+        <div class="slot-form-fields">
+          <div class="field-group">
+            <label class="form-label" for="dp-inclusions-heading">Inclusions Section Heading</label>
+            <input id="dp-inclusions-heading" type="text" class="form-input" placeholder="What's Included In This Session" />
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="dp-book-cta">Reserve Button Text</label>
+            <input id="dp-book-cta" type="text" class="form-input" placeholder="Reserve Makeup Slot" />
+          </div>
+          <div class="field-group field-full">
+            <label class="form-label" for="dp-venue-options">Session Location Options (comma-separated)</label>
+            <input id="dp-venue-options" type="text" class="form-input" placeholder="At Your Home / Doorstep, At Your Wedding / Event Venue" />
+          </div>
+          <div class="field-group field-full">
+            <label class="form-label" for="dp-booking-note">Booking / Trial Note (under Reserve Form)</label>
+            <input id="dp-booking-note" type="text" class="form-input" placeholder="On-location bridal trial &amp; skin-prep consultation available on request." />
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="dp-reviews-eyebrow">Reviews Eyebrow</label>
+            <input id="dp-reviews-eyebrow" type="text" class="form-input" placeholder="Client Experiences" />
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="dp-reviews-heading">Reviews Section Heading</label>
+            <input id="dp-reviews-heading" type="text" class="form-input" placeholder="Ratings &amp; Reviews" />
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="dp-related-heading">Related Looks Heading</label>
+            <input id="dp-related-heading" type="text" class="form-input" placeholder="Explore More Makeup Looks" />
+          </div>
+          <div class="field-group" style="justify-content:flex-end;">
+            <label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:var(--color-ink-primary);font-size:14px;height:46px;">
+              <input id="dp-allow-reviews" type="checkbox" style="width:18px;height:18px;accent-color:#000;" />
+              <span>Allow clients to submit new reviews</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary">Save Detail Page Settings</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lookbook Banner Meta Panel (visible only on Lookbook tab) -->
+    <section id="lookbook-meta-panel" class="lookbook-meta-panel" hidden>
+      <div class="lookbook-meta-grid">
+        <div class="lookbook-preview-stage">
+          <div id="lookbook-stage-wrap" class="lookbook-stage-wrap">
+            <img id="lookbook-meta-preview" src="/assets/images/lookbook-feature.png" alt="Lookbook background preview" />
+            <div id="lookbook-stage-pins"></div>
+          </div>
+          <p class="field-hint">Tip: Hotspots show as pins above. Edit any hotspot and click on its mini-preview to reposition X% / Y%.</p>
+        </div>
+        <form id="lookbook-meta-form" class="lookbook-meta-form">
+          <h2 class="panel-heading">Lookbook Main Banner</h2>
+          <div class="field-group">
+            <label class="form-label" for="lb-heading">Section Heading</label>
+            <input id="lb-heading" type="text" class="form-input" required />
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="lb-desc">Description</label>
+            <textarea id="lb-desc" class="form-input admin-textarea" rows="3"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="lb-cta">Link Label</label>
+            <input id="lb-cta" type="text" class="form-input" />
+          </div>
+          <div class="dual-upload-notice">
+            <strong>2 Separate Uploads Supported (Desktop + Mobile)</strong>
+            <span>
+              Upload a wide Desktop banner (<code>16:9</code>) and an optional Mobile crop (<code>4:5</code> or <code>1:1</code>).
+              If Mobile is left blank, phones automatically reuse the Desktop photo with the Crop Focus below.
+            </span>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="form-label">Desktop Banner Photo</label>
+              <span class="ratio-badge">16:9 Landscape &middot; 1600&times;900 px</span>
+            </div>
+            <p class="ratio-subnote">Upload 1 of 2 &mdash; shown on screens wider than 767px.</p>
+            <div class="upload-inline-row">
+              <input id="lb-img-url" type="text" class="form-input" placeholder="/assets/images/lookbook-feature.png" />
+              <label class="btn btn-outline-dark admin-upload-btn">
+                Upload Desktop
+                <input type="file" id="lb-img-file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+              </label>
+              <button type="button" id="lb-clear-desktop" class="btn btn-outline-dark admin-upload-btn">Clear</button>
+            </div>
+            <input type="hidden" id="lb-img-pid" />
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="form-label">Mobile Banner Photo (Optional)</label>
+              <span class="ratio-badge">4:5 Portrait &middot; 800&times;1000 px</span>
+            </div>
+            <p class="ratio-subnote">Upload 2 of 2 &mdash; fixed 4:5 mobile ratio (&le; 767px). Leave empty to reuse Desktop photo.</p>
+            <div class="upload-inline-row">
+              <input id="lb-mob-url" type="text" class="form-input" placeholder="Leave blank to reuse desktop photo" />
+              <label class="btn btn-outline-dark admin-upload-btn">
+                Upload Mobile
+                <input type="file" id="lb-mob-file" accept="image/png,image/jpeg,image/webp,image/avif" hidden />
+              </label>
+              <button type="button" id="lb-clear-mobile" class="btn btn-outline-dark admin-upload-btn">Clear</button>
+            </div>
+            <input type="hidden" id="lb-mob-pid" />
+          </div>
+          <div class="field-group">
+            <label class="form-label" for="lb-focal-point">Crop Focus (when reusing 1 photo)</label>
+            <select id="lb-focal-point" class="form-select">
+              <option value="center center">Center</option>
+              <option value="center top">Top / Face Focus</option>
+              <option value="70% center">Right Subject</option>
+              <option value="30% center">Left Subject</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Lookbook Banner</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dynamic Grid of Section Slots -->
+    <section id="admin-slots-grid" class="admin-slots-grid" aria-live="polite">
+      <!-- Populated dynamically by admin.js -->
+    </section>
+    </main>
+  </div>
+
+  <!-- Slot Create / Edit Modal -->
+  <div id="slot-modal-backdrop" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="slot-modal-title">
+    <div class="admin-modal">
+      <div class="admin-modal__head">
+        <div>
+          <div id="slot-modal-eyebrow" class="modal-eyebrow">EDIT SLOT</div>
+          <h2 id="slot-modal-title" class="modal-title">Edit Item</h2>
+        </div>
+        <button type="button" id="close-slot-modal" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="slot-editor-form" class="admin-modal__body">
+        <div id="slot-form-fields" class="slot-form-fields">
+          <!-- Fields rendered per section by admin.js -->
+        </div>
+
+        <div id="slot-form-error" class="form-error-box" hidden></div>
+
+        <div class="admin-modal__footer">
+          <button type="button" id="cancel-slot-btn" class="btn btn-outline-dark">Cancel</button>
+          <button type="submit" id="save-slot-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fixed-Ratio Crop & Frame Modal (Opens before Cloudinary Upload) -->
+  <div id="crop-modal-backdrop" class="admin-modal-backdrop crop-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
+    <div class="admin-modal crop-modal">
+      <div class="admin-modal__head">
+        <div>
+          <div class="modal-eyebrow">FIXED RATIO CROP</div>
+          <div class="crop-title-row">
+            <h2 id="crop-modal-title" class="modal-title">Frame Your Photo</h2>
+            <span id="crop-ratio-pill" class="ratio-badge">4:5 Portrait</span>
+          </div>
+        </div>
+        <button type="button" id="crop-close-btn" class="modal-close-btn" aria-label="Close cropper">&times;</button>
+      </div>
+
+      <div class="admin-modal__body crop-modal__body">
+        <div class="crop-viewport-outer">
+          <div id="crop-stage" class="crop-stage">
+            <canvas id="crop-canvas"></canvas>
+            <div class="crop-grid-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="crop-controls">
+          <div class="crop-zoom-row">
+            <label class="form-label" for="crop-zoom" style="margin:0;">Zoom</label>
+            <input id="crop-zoom" type="range" min="1" max="3" step="0.02" value="1" class="crop-zoom-slider" />
+            <span id="crop-zoom-val" class="crop-zoom-val">1.00&times;</span>
+            <button type="button" id="crop-reset-btn" class="btn btn-outline-dark admin-btn-sm">Reset</button>
+          </div>
+          <p class="ratio-subnote" style="margin:0;">
+            Drag the photo inside the frame to adjust position. Aspect ratio is locked so it fits cleanly without distortion.
+          </p>
+        </div>
+
+        <div class="admin-modal__footer">
+          <button type="button" id="crop-cancel-btn" class="btn btn-outline-dark">Cancel</button>
+          <button type="button" id="crop-confirm-btn" class="btn btn-primary">Crop &amp; Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app-config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

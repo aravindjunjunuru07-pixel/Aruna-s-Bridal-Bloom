@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makeup Look Details — Aruna's Bridal Bloom</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png" />
+  <link rel="icon" type="image/jpeg" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Gilda+Display&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/booking-widget.css" />
+  <link rel="stylesheet" href="../home/home.css" />
+  <link rel="stylesheet" href="./package.css" />
+</head>
+<body>
+
+  <!-- Header (Sticky White Editorial Bar) -->
+  <header id="site-header" class="site-header is-sticky">
+    <div class="container-wide header-inner">
+      <div class="header-left">
+        <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="../home/index.html" class="brand-wordmark" aria-label="Aruna's Bridal Bloom">
+          <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="38" height="38" />
+          <span class="brand-wordmark__text">
+            <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+            <span class="brand-wordmark__sub">Bridal &amp; Editorial Studio</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="../home/index.html#hero" class="header-nav__link">Home</a>
+        <a href="../home/index.html#services" class="header-nav__link">Services</a>
+        <a href="../home/index.html#packages" class="header-nav__link is-active">Packages</a>
+        <a href="../home/index.html#lookbook" class="header-nav__link">Lookbook</a>
+        <a href="../home/index.html#journal" class="header-nav__link">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-session-slot" class="header-user-pill">
+          <a href="../authentication/login.html" class="header-nav__link" style="font-size: 12px;">Sign In</a>
+          <span class="auth-sep" aria-hidden="true">/</span>
+          <a href="../authentication/register.html" class="header-nav__link" style="font-size: 12px;">Register</a>
+        </div>
+
+        <button type="button" id="header-search-btn" class="header-search-pill" aria-label="Search makeup looks">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="header-search-pill__text">Search...</span>
+        </button>
+
+        <button type="button" id="saved-btn" class="header-icon-btn" aria-label="Saved looks">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span id="saved-count" class="header-badge-count">0</span>
+        </button>
+
+        <button type="button" id="bag-btn" class="header-icon-btn" aria-label="Booked slots">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="bag-count" class="header-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-panel__head">
+        <span class="brand-wordmark__drawer-brand">
+          <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="30" height="30" />
+          <span class="brand-wordmark__title" style="font-size: 19px;">Aruna's Bridal Bloom</span>
+        </span>
+        <button type="button" id="mobile-menu-close" style="background:none;border:0;font-size:22px;">&times;</button>
+      </div>
+      <div class="mobile-nav-panel__links">
+        <button type="button" id="drawer-search-btn" class="drawer-search-trigger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search looks &amp; prices...</span>
+        </button>
+        <a href="../home/index.html#hero">Home</a>
+        <a href="../home/index.html#services">Services</a>
+        <a href="../home/index.html#packages">Packages</a>
+        <a href="../home/index.html#lookbook">Lookbook</a>
+        <a href="../home/index.html#journal">Journal</a>
+        <a href="#my-bookings" data-open-my-bookings>My Bookings</a>
+        <a href="../profile/index.html" data-auth-drawer-user hidden>My Beauty Profile &amp; Tone</a>
+        <a href="../authentication/login.html">Sign In</a>
+        <a href="../authentication/register.html">Create Account</a>
+        <button type="button" class="drawer-signout-btn" data-auth-signout data-auth-drawer-user hidden>Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Makeup Detail Workspace -->
+  <main class="detail-main">
+    <div class="container-standard">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="../home/index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../home/index.html#packages" id="bc-category">Makeup Packages</a>
+        <span aria-hidden="true">/</span>
+        <span id="bc-title">Loading...</span>
+      </nav>
+
+      <div id="detail-error-box" class="detail-error-box" hidden>
+        <h1 class="section-heading" style="margin-bottom:12px;">Makeup Look Not Found</h1>
+        <p id="detail-error-msg" style="margin:0 0 20px;">This makeup package may have been removed or renamed.</p>
+        <a href="../home/index.html#packages" class="btn btn-primary">Explore All Makeup Looks</a>
+      </div>
+
+      <!-- Top 2-Column Gallery & Details Grid -->
+      <section id="detail-hero-grid" class="detail-grid">
+        <!-- Left Column: Multi-Image Gallery -->
+        <div class="detail-gallery">
+          <div class="detail-main-stage">
+            <img id="detail-main-img" src="../assets/images/pkg-1.png" alt="Makeup look preview" />
+            <span id="detail-badge" class="package-badge" hidden></span>
+            <div id="detail-ticker" class="package-ticker" hidden></div>
+            <button type="button" id="gallery-prev" class="gallery-nav-btn gallery-nav-btn--prev" aria-label="Previous image" hidden>&#8592;</button>
+            <button type="button" id="gallery-next" class="gallery-nav-btn gallery-nav-btn--next" aria-label="Next image" hidden>&#8594;</button>
+          </div>
+          <div id="detail-thumbs" class="detail-thumbs" aria-label="Makeup image gallery"></div>
+        </div>
+
+        <!-- Right Column: Full Details, Pricing, Availability & Booking -->
+        <div class="detail-info">
+          <div class="detail-top-meta">
+            <span id="detail-category-tag" class="detail-category-tag">BRIDAL SIGNATURE</span>
+            <a href="#reviews" id="detail-rating-link" class="detail-rating-summary">
+              <span id="detail-stars-inline" class="detail-stars-coral">★★★★★</span>
+              <span id="detail-rating-text">5.0 (0 Reviews)</span>
+            </a>
+          </div>
+
+          <h1 id="detail-title" class="detail-title">Loading Makeup Look...</h1>
+
+          <div class="detail-price-row">
+            <div class="detail-price-group">
+              <s id="detail-orig-price" class="detail-orig-price" hidden></s>
+              <span id="detail-price" class="detail-price"></span>
+            </div>
+            <span id="detail-avail-badge" class="avail-pill avail-pill--available">Slots Available</span>
+          </div>
+
+          <div id="detail-meta-bar" class="detail-meta-bar"></div>
+
+          <p id="detail-description" class="detail-description"></p>
+
+          <div class="detail-specs">
+            <div class="detail-spec-row" id="spec-finish-row">
+              <span class="detail-spec-label">Finish &amp; Wear</span>
+              <span id="detail-finish" class="detail-spec-val"></span>
+            </div>
+            <div class="detail-spec-row" id="spec-ideal-row">
+              <span class="detail-spec-label">Ideal For</span>
+              <span id="detail-ideal" class="detail-spec-val"></span>
+            </div>
+          </div>
+
+          <div id="detail-inclusions-wrap" class="detail-inclusions-wrap">
+            <h2 id="detail-inclusions-heading" class="detail-subhead">What's Included In This Session</h2>
+            <ul id="detail-inclusions" class="detail-inclusions"></ul>
+          </div>
+
+          <!-- 20% Advance UPI QR Booking Panel -->
+          <div id="detail-booking-box" class="detail-booking-box">
+            <div id="detail-booking-widget-root"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--color-border);">
+              <button type="button" id="detail-save-btn" class="btn btn-outline-dark detail-save-btn" aria-label="Save look">
+                &hearts; Save Look
+              </button>
+              <p id="detail-booking-note" style="margin:0;font-size:13px;color:var(--color-ink-muted);flex:1;min-width:180px;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Client Reviews & Ratings Section (#F7F4EF Warm Cream Surface) -->
+    <section id="reviews" class="reviews-band" aria-label="Ratings and client reviews">
+      <div class="container-standard">
+        <div class="reviews-header">
+          <div>
+            <span id="detail-reviews-eyebrow" class="detail-category-tag">CLIENT EXPERIENCES</span>
+            <h2 id="detail-reviews-heading" class="section-heading" style="text-align:left;margin:6px 0 0;">Ratings &amp; Reviews</h2>
+          </div>
+          <button type="button" id="toggle-review-form-btn" class="btn btn-outline-dark">+ Write A Review</button>
+        </div>
+
+        <div class="reviews-layout">
+          <!-- Rating Summary Breakdown -->
+          <aside class="rating-summary-card">
+            <div class="rating-big-score" id="summary-avg">5.0</div>
+            <div class="rating-big-stars" id="summary-stars">★★★★★</div>
+            <div class="rating-total-count" id="summary-count">Based on 0 verified reviews</div>
+
+            <div id="rating-bars" class="rating-bars"></div>
+          </aside>
+
+          <!-- Reviews Column + Review Submission Form -->
+          <div class="reviews-content-col">
+            <form id="write-review-form" class="write-review-card" hidden>
+              <h3 class="panel-heading" style="margin-bottom:4px;">Share Your Experience</h3>
+              <p style="margin:0 0 14px;font-size:14px;">Tell brides how this makeup look felt, wore, and photographed.</p>
+
+              <div class="review-form-grid">
+                <div>
+                  <label class="form-label" for="rev-author">Your Name</label>
+                  <input id="rev-author" type="text" class="form-input" placeholder="e.g., Priya Menon" required />
+                </div>
+                <div>
+                  <label class="form-label" for="rev-location">Occasion &amp; City</label>
+                  <input id="rev-location" type="text" class="form-input" placeholder="Verified Bride · Hyderabad" />
+                </div>
+                <div>
+                  <label class="form-label" for="rev-skin">Skin Tone / Undertone (Optional)</label>
+                  <input id="rev-skin" type="text" class="form-input" placeholder="e.g., Warm Medium / Olive" />
+                </div>
+                <div>
+                  <label class="form-label">Your Rating</label>
+                  <div id="rev-star-picker" class="star-picker" role="radiogroup" aria-label="Star rating">
+                    <button type="button" class="star-pick-btn is-on" data-star="1" aria-label="1 star">★</button>
+                    <button type="button" class="star-pick-btn is-on" data-star="2" aria-label="2 stars">★</button>
+                    <button type="button" class="star-pick-btn is-on" data-star="3" aria-label="3 stars">★</button>
+                    <button type="button" class="star-pick-btn is-on" data-star="4" aria-label="4 stars">★</button>
+                    <button type="button" class="star-pick-btn is-on" data-star="5" aria-label="5 stars">★</button>
+                  </div>
+                </div>
+                <div class="review-form-full">
+                  <label class="form-label" for="rev-headline">Headline</label>
+                  <input id="rev-headline" type="text" class="form-input" placeholder="e.g., Looked flawless for 12 hours!" required />
+                </div>
+                <div class="review-form-full">
+                  <label class="form-label" for="rev-quote">Your Review</label>
+                  <textarea id="rev-quote" class="form-input" style="height:auto;padding:12px 14px;" rows="3" placeholder="Share details on finish, comfort, and on-location service..." required></textarea>
+                </div>
+              </div>
+
+              <div id="rev-form-status" class="detail-booking-feedback" style="margin-top:10px;"></div>
+              <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:12px;">
+                <button type="button" id="cancel-review-btn" class="btn btn-outline-dark">Cancel</button>
+                <button type="submit" id="submit-review-btn" class="btn btn-primary">Submit Review</button>
+              </div>
+            </form>
+
+            <div id="reviews-list" class="reviews-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Makeup Looks -->
+    <section id="related-section" class="related-section">
+      <div class="container-standard">
+        <h2 id="detail-related-heading" class="section-heading">Explore More Makeup Looks</h2>
+        <div id="related-grid" class="packages-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container-standard">
+      <div class="footer-top">
+        <a href="../home/index.html" class="brand-wordmark">
+          <img src="../assets/images/icon-512.png" alt="" class="brand-wordmark__logo" width="46" height="46" />
+          <span class="brand-wordmark__text">
+            <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+            <span class="brand-wordmark__sub">Bridal &amp; Editorial Studio</span>
+          </span>
+        </a>
+        <div class="footer-social-list" aria-label="Social channels">
+          <a href="https://www.instagram.com/makover_by_aruna7?jplx=enN6dHRybTNsZGkw" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/919550201002" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp">WA</a>
+          <a href="tel:+919550201002" class="footer-social-btn" aria-label="Call +91 95502 01002">TEL</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-standard footer-bottom">
+      <span>&copy; 2026 &ndash; Aruna's Bridal Bloom. All Rights Reserved.</span>
+      <a href="../home/index.html">&larr; Back to Homepage</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app-config.js"></script>
+  <script src="../assets/js/session-ui.js"></script>
+  <script src="../assets/js/booking-widget.js"></script>
+  <script src="../assets/js/site-search.js"></script>
+  <script src="./package.js"></script>
+</body>
+</html>

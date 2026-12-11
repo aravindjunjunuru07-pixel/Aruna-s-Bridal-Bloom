@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Aruna's Bridal Bloom</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png" />
+  <link rel="icon" type="image/jpeg" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Gilda+Display&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="./auth.css" />
+</head>
+<body class="auth-page">
+
+  <!-- Clean Editorial Header -->
+  <header class="auth-header">
+    <div class="container-standard auth-header__inner">
+      <a href="../home/index.html" class="brand-wordmark auth-header__brand" aria-label="Aruna's Bridal Bloom Home">
+        <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="38" height="38" />
+        <span class="brand-wordmark__text">
+          <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+          <span class="brand-wordmark__sub">Bridal &amp; Editorial Studio</span>
+        </span>
+      </a>
+      <nav class="auth-header__nav" aria-label="Authentication navigation">
+        <a href="../home/index.html" class="auth-header__link hide-xs">Home</a>
+        <a href="./login.html" class="auth-header__link is-active">Sign In</a>
+        <a href="./register.html" class="auth-header__link">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Centralized Clean Login Box -->
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-card__eyebrow">
+        <span class="auth-card__sparkle" aria-hidden="true">✦</span>
+        <span>Client Portal</span>
+      </div>
+      <h1 id="login-heading" class="auth-card__title">Welcome Back</h1>
+      <p class="auth-card__subtitle">
+        Sign in with your email and password to manage your makeup slot bookings and beauty profile.
+      </p>
+
+      <div id="login-alert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password" class="form-label">Password</label>
+            <button type="button" id="open-help-inline" class="help-trigger-btn">
+              Forgot Password?
+            </button>
+          </div>
+          <div class="input-password-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="form-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              data-toggle-password="login-password"
+              aria-label="Show password"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="login-submit" class="btn btn-primary auth-submit">
+          Sign In
+        </button>
+
+        <!-- Dedicated Help Button for Forgot Password -->
+        <div class="auth-help-bar">
+          <span>Trouble accessing your account?</span>
+          <button type="button" id="open-help-btn" class="btn btn-outline-dark">
+            Password Help
+          </button>
+        </div>
+      </form>
+
+      <hr class="auth-card__divider" />
+
+      <p class="auth-card__switch">
+        New to Aruna's Bridal Bloom? <a href="./register.html">Create an account</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Forgot Password Help Modal -->
+  <div id="help-modal" class="help-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="help-modal">
+      <button type="button" id="close-help-modal" class="help-modal__close" aria-label="Close help dialog">&times;</button>
+      <div class="auth-card__eyebrow">
+        <span class="auth-card__sparkle" aria-hidden="true">✦</span>
+        <span>Account Recovery</span>
+      </div>
+      <h2 id="help-modal-title" class="help-modal__title">Forgot Your Password?</h2>
+      <p class="help-modal__desc">
+        Reset your password securely using your Date of Birth and registered mobile number, or send a help note directly to us.
+      </p>
+
+      <div class="help-tabs" role="tablist">
+        <button type="button" class="help-tab-btn is-active" data-help-tab="reset" role="tab" aria-selected="true">
+          Quick Reset
+        </button>
+        <button type="button" class="help-tab-btn" data-help-tab="concierge" role="tab" aria-selected="false">
+          Support Help
+        </button>
+      </div>
+
+      <div id="help-alert" class="auth-alert" role="alert" aria-live="polite" style="margin-bottom: 16px;"></div>
+
+      <!-- Tab 1: Verify Email + DOB + Mobile & Set New Password -->
+      <form id="reset-password-form" class="help-panel is-active auth-form" data-help-panel="reset" novalidate>
+        <div class="form-group">
+          <label for="reset-email" class="form-label">Registered Email</label>
+          <input id="reset-email" type="email" class="form-input" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reset-dob" class="form-label">Registered Date of Birth</label>
+          <input id="reset-dob" type="date" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label for="reset-mobile" class="form-label">Registered Mobile Number</label>
+          <input id="reset-mobile" type="tel" class="form-input" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="form-group">
+          <label for="reset-new-password" class="form-label">New Password</label>
+          <input id="reset-new-password" type="password" class="form-input" placeholder="Minimum 6 characters" required />
+        </div>
+        <div class="form-group">
+          <label for="reset-confirm-password" class="form-label">Confirm New Password</label>
+          <input id="reset-confirm-password" type="password" class="form-input" placeholder="Re-enter new password" required />
+        </div>
+        <button type="submit" id="reset-submit-btn" class="btn btn-primary auth-submit">
+          Update Password
+        </button>
+      </form>
+
+      <!-- Tab 2: Request Studio Concierge Help -->
+      <form id="concierge-help-form" class="help-panel auth-form" data-help-panel="concierge" novalidate>
+        <div class="form-group">
+          <label for="help-email" class="form-label">Your Email Address</label>
+          <input id="help-email" type="email" class="form-input" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="help-note" class="form-label">How Can We Help? (Optional)</label>
+          <input id="help-note" type="text" class="form-input" placeholder="e.g. Changed my mobile number" />
+        </div>
+        <button type="submit" id="concierge-submit-btn" class="btn btn-primary auth-submit">
+          Request Account Assistance
+        </button>
+        <div class="concierge-note">
+          <strong>Direct Contact:</strong> <a href="tel:+919550201002" style="text-decoration:underline;">+91 95502 01002</a> &middot; <a href="https://www.instagram.com/makover_by_aruna7?jplx=enN6dHRybTNsZGkw" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@makover_by_aruna7</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimal Footer Copyright Strip -->
+  <footer class="site-footer">
+    <div class="container-standard footer-bottom">
+      <span>&copy; 2026 Aruna's Bridal Bloom. All Rights Reserved.</span>
+      <span><a href="../home/index.html">Return to Homepage</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app-config.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>

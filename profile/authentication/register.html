@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Aruna's Bridal Bloom</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png" />
+  <link rel="icon" type="image/jpeg" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/icon-192.jpg" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Gilda+Display&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="./auth.css" />
+</head>
+<body class="auth-page">
+
+  <!-- Clean Editorial Header -->
+  <header class="auth-header">
+    <div class="container-standard auth-header__inner">
+      <a href="../home/index.html" class="brand-wordmark auth-header__brand" aria-label="Aruna's Bridal Bloom Home">
+        <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="38" height="38" />
+        <span class="brand-wordmark__text">
+          <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+          <span class="brand-wordmark__sub">Bridal &amp; Editorial Studio</span>
+        </span>
+      </a>
+      <nav class="auth-header__nav" aria-label="Authentication navigation">
+        <a href="../home/index.html" class="auth-header__link hide-xs">Home</a>
+        <a href="./login.html" class="auth-header__link">Sign In</a>
+        <a href="./register.html" class="auth-header__link is-active">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Centralized Clean Registration Box -->
+  <main class="auth-main">
+    <section class="auth-card auth-card--wide" aria-labelledby="register-heading">
+      <div class="auth-card__eyebrow">
+        <span class="auth-card__sparkle" aria-hidden="true">✦</span>
+        <span>Client Beauty Profile</span>
+      </div>
+      <h1 id="register-heading" class="auth-card__title">Create Your Account</h1>
+      <p class="auth-card__subtitle">
+        Share a few personal &amp; skin profile details so our artists can curate your shade palette before your slot.
+      </p>
+
+      <div id="register-alert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+      <form id="register-form" class="auth-form" novalidate>
+        <!-- First Name & Last Name -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="reg-first-name" class="form-label">First Name</label>
+            <input
+              id="reg-first-name"
+              name="first_name"
+              type="text"
+              class="form-input"
+              placeholder="Ananya"
+              autocomplete="given-name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-last-name" class="form-label">Last Name</label>
+            <input
+              id="reg-last-name"
+              name="last_name"
+              type="text"
+              class="form-input"
+              placeholder="Sharma"
+              autocomplete="family-name"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Date of Birth & Gender -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="reg-dob" class="form-label">Date of Birth</label>
+            <input
+              id="reg-dob"
+              name="date_of_birth"
+              type="date"
+              class="form-input"
+              autocomplete="bday"
+              required
+            />
+            <span id="reg-dob-age-hint" class="field-hint">Must be at least 13 years old.</span>
+          </div>
+          <div class="form-group">
+            <label for="reg-gender" class="form-label">Gender</label>
+            <select id="reg-gender" name="gender" class="form-select" required>
+              <option value="">Select gender</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="non-binary">Non-binary</option>
+              <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mobile Number & Email -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="reg-mobile" class="form-label">Mobile Number</label>
+            <input
+              id="reg-mobile"
+              name="mobile"
+              type="tel"
+              class="form-input"
+              placeholder="+91 98765 43210"
+              autocomplete="tel"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address</label>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              class="form-input"
+              placeholder="ananya@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Skin Tone Selector -->
+        <div class="form-group">
+          <label class="form-label">Skin Tone</label>
+          <div class="skin-tone-grid" role="radiogroup" aria-label="Skin Tone">
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="fair" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #F7DFC9;"></span>
+                <span class="skin-tone-name">Fair</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="light" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #ECC9A6;"></span>
+                <span class="skin-tone-name">Light</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="light-medium" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #DFB086;"></span>
+                <span class="skin-tone-name">Light-Med</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="medium" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #CD976A;"></span>
+                <span class="skin-tone-name">Medium</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="olive" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #BD8B5E;"></span>
+                <span class="skin-tone-name">Olive</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="tan" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #A66E45;"></span>
+                <span class="skin-tone-name">Tan</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="deep" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #7D4C2D;"></span>
+                <span class="skin-tone-name">Deep</span>
+              </span>
+            </label>
+            <label class="skin-tone-option">
+              <input type="radio" name="skin_tone" value="rich-deep" />
+              <span class="skin-tone-card">
+                <span class="skin-swatch" style="background-color: #54311C;"></span>
+                <span class="skin-tone-name">Rich Deep</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Optional Skin Undertone -->
+        <div class="form-group">
+          <label class="form-label">Skin Undertone <span style="color: var(--color-ink-muted); font-weight: 400;">(Optional)</span></label>
+          <div class="undertone-row" role="radiogroup" aria-label="Skin Undertone">
+            <label class="undertone-chip">
+              <input type="radio" name="skin_undertone" value="warm" />
+              <span>Warm / Golden</span>
+            </label>
+            <label class="undertone-chip">
+              <input type="radio" name="skin_undertone" value="neutral" />
+              <span>Neutral</span>
+            </label>
+            <label class="undertone-chip">
+              <input type="radio" name="skin_undertone" value="cool" />
+              <span>Cool / Rose</span>
+            </label>
+            <label class="undertone-chip">
+              <input type="radio" name="skin_undertone" value="olive" />
+              <span>Olive</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Home / Doorstep Address & Precise GPS Location -->
+        <div class="location-card-box">
+          <div class="location-card-head">
+            <div>
+              <label class="form-label" style="margin-bottom:4px;">Home / Venue Address (For Artist Visit)</label>
+              <p class="field-hint" style="margin:0;">Allow precise GPS permission or enter your complete address so our makeup artist can reach your doorstep via Google Maps.</p>
+            </div>
+            <div class="location-gps-actions">
+              <button type="button" id="reg-gps-btn" class="btn btn-outline-dark location-gps-btn">
+                Use Precise Current Location (GPS)
+              </button>
+              <button type="button" id="reg-clear-gps-btn" class="btn btn-outline-dark location-gps-btn" hidden>
+                Clear Pin
+              </button>
+            </div>
+          </div>
+
+          <div id="reg-gps-status" class="field-hint" hidden></div>
+
+          <input id="reg-lat" type="hidden" />
+          <input id="reg-lng" type="hidden" />
+          <input id="reg-loc-acc" type="hidden" />
+
+          <div id="reg-map-preview-box" class="location-map-preview" hidden>
+            <div class="location-map-meta">
+              <span id="reg-coord-text"></span>
+              <a id="reg-map-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in Google Maps &#8599;</a>
+            </div>
+            <iframe
+              id="reg-map-frame"
+              class="location-map-frame"
+              title="Pinned location on Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              hidden
+            ></iframe>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-address-line" class="form-label">House / Flat No., Building &amp; Street *</label>
+            <input
+              id="reg-address-line"
+              name="address_line"
+              type="text"
+              class="form-input"
+              placeholder="e.g., Flat 302, House / Building No., Street, Locality"
+              autocomplete="street-address"
+              required
+            />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-landmark" class="form-label">Landmark / Gate Note</label>
+              <input
+                id="reg-landmark"
+                name="landmark"
+                type="text"
+                class="form-input"
+                placeholder="Near KBR Park Main Gate"
+              />
+            </div>
+            <div class="form-group">
+              <label for="reg-city" class="form-label">City / Town *</label>
+              <input
+                id="reg-city"
+                name="city"
+                type="text"
+                class="form-input"
+                placeholder="Hyderabad"
+                autocomplete="address-level2"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-state" class="form-label">State</label>
+              <input
+                id="reg-state"
+                name="state"
+                type="text"
+                class="form-input"
+                placeholder="Telangana"
+                autocomplete="address-level1"
+              />
+            </div>
+            <div class="form-group">
+              <label for="reg-pincode" class="form-label">Pincode / Postal Code *</label>
+              <input
+                id="reg-pincode"
+                name="pincode"
+                type="text"
+                class="form-input"
+                placeholder="500034"
+                autocomplete="postal-code"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Password & Confirm Password -->
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-password-wrap">
+              <input
+                id="reg-password"
+                name="password"
+                type="password"
+                class="form-input"
+                placeholder="Minimum 6 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="reg-password"
+                aria-label="Show password"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+            <div class="input-password-wrap">
+              <input
+                id="reg-confirm-password"
+                name="confirm_password"
+                type="password"
+                class="form-input"
+                placeholder="Re-enter password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="reg-confirm-password"
+                aria-label="Show confirm password"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <span id="password-match-hint" class="field-hint"></span>
+          </div>
+        </div>
+
+        <div id="register-alert-bottom" class="auth-alert" role="alert" aria-live="polite"></div>
+
+        <button type="submit" id="register-submit" class="btn btn-primary auth-submit">
+          Create Account
+        </button>
+      </form>
+
+      <hr class="auth-card__divider" />
+
+      <p class="auth-card__switch">
+        Already have an account? <a href="./login.html">Sign in here</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Minimal Footer Copyright Strip -->
+  <footer class="site-footer">
+    <div class="container-standard footer-bottom">
+      <span>&copy; 2026 Aruna's Bridal Bloom. All Rights Reserved.</span>
+      <span><a href="../home/index.html">Return to Studio Homepage</a></span>
+    </div>
+  </footer>
+
+  <script src="../assets/js/app-config.js"></script>
+  <script src="../assets/js/location-picker.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>

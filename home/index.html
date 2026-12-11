@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aruna's Bridal Bloom — Bridal &amp; Editorial Makeup Studio</title>
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bridal Bloom" />
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/images/icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/icon-192.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Gilda+Display&family=Jost:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/booking-widget.css" />
+  <link rel="stylesheet" href="./home.css" />
+</head>
+
+<body>
+
+  <!-- 1. Transparent-over-Hero -> Sticky Header -->
+  <header id="site-header" class="site-header">
+    <div class="container-wide header-inner">
+      <div class="header-left">
+        <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="./index.html" class="brand-wordmark" aria-label="Aruna's Bridal Bloom">
+          <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="38" height="38" />
+          <span class="brand-wordmark__text">
+            <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+            <span class="brand-wordmark__sub">Bridal &amp; Editorial Studio</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#hero" class="header-nav__link is-active">Home</a>
+        <a href="#services" class="header-nav__link">Services</a>
+        <a href="#packages" class="header-nav__link">Packages</a>
+        <a href="#marriage-pack" class="header-nav__link">Wedding Pack</a>
+        <a href="#lookbook" class="header-nav__link">Lookbook</a>
+        <a href="#journal" class="header-nav__link">Journal</a>
+        <button type="button" class="header-nav__link header-nav__pwa-btn" data-pwa-install aria-label="Download App">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-pwa-install-label>Download App</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-session-slot" class="header-user-pill">
+          <a href="../authentication/login.html" class="header-nav__link" style="font-size: 12px;">Sign In</a>
+          <span class="auth-sep" aria-hidden="true">/</span>
+          <a href="../authentication/register.html" class="header-nav__link" style="font-size: 12px;">Register</a>
+        </div>
+
+        <button type="button" id="header-search-btn" class="header-search-pill" aria-label="Search makeup looks">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="header-search-pill__text">Search...</span>
+        </button>
+
+        <button type="button" id="saved-btn" class="header-icon-btn" aria-label="Saved looks">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span id="saved-count" class="header-badge-count">0</span>
+        </button>
+
+        <button type="button" id="bag-btn" class="header-icon-btn" aria-label="Booked slots">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="bag-count" class="header-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-panel__head">
+        <span class="brand-wordmark__drawer-brand">
+          <img src="../assets/images/icon-192.jpg" alt="" class="brand-wordmark__logo" width="30" height="30" />
+          <span class="brand-wordmark__title" style="font-size: 19px;">Aruna's Bridal Bloom</span>
+        </span>
+        <button type="button" id="mobile-menu-close" style="background:none;border:0;font-size:22px;">&times;</button>
+      </div>
+      <div class="mobile-nav-panel__links">
+        <button type="button" id="drawer-search-btn" class="drawer-search-trigger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search looks &amp; prices...</span>
+        </button>
+        <a href="#hero">Home</a>
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#marriage-pack">Wedding Pack</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#journal">Journal</a>
+        <a href="#my-bookings" data-open-my-bookings>My Bookings</a>
+        <a href="../profile/index.html" data-auth-drawer-user hidden>My Beauty Profile &amp; Tone</a>
+        <button type="button" class="drawer-pwa-install-btn" data-pwa-install>
+          <span class="drawer-pwa-install-btn__left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-pwa-install-label>Download App</span>
+          </span>
+          <span class="drawer-pwa-install-btn__tag">PWA</span>
+        </button>
+        <a href="../authentication/login.html">Sign In</a>
+        <a href="../authentication/register.html">Create Account</a>
+        <button type="button" class="drawer-signout-btn" data-auth-signout data-auth-drawer-user hidden>Sign
+          Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Hero Slideshow -->
+  <section id="hero" class="hero-section" aria-label="Featured bridal artistry">
+    <article class="hero-slide is-active" data-slide="0">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        data-fallback-src="../assets/images/hero-1.png" alt="Luminous Indian Bridal Artistry" class="hero-slide__bg" />
+      <div class="hero-slide__scrim"></div>
+      <div class="container-wide hero-slide__content">
+        <span class="hero-eyebrow">Bridal &amp; Editorial Studio &middot; 2026 Season</span>
+        <h1 class="hero-title">Timeless Bridal Radiance, Crafted For Your Moment</h1>
+        <p class="hero-subtitle">
+          Bespoke skin-first bridal artistry, soft-focus HD glam, and doorstep home or wedding venue slots tailored to
+          your undertone.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#packages" class="btn btn-outline-light">Book Your Slot</a>
+          <a href="../authentication/register.html" class="btn btn-white" data-auth-hero-cta>Create Beauty Profile</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide" data-slide="1">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        data-fallback-src="../assets/images/hero-2.png" alt="Golden Hour Soft Glam" class="hero-slide__bg" />
+      <div class="hero-slide__scrim"></div>
+      <div class="container-wide hero-slide__content">
+        <span class="hero-eyebrow">Muhurtham &amp; Reception Slots</span>
+        <h2 class="hero-title">Effortless Glow From Dawn Rituals To Midnight</h2>
+        <p class="hero-subtitle">
+          Humidity-proof silk finishes, featherlight lashes, and shade-matched luxury formulas designed for photography.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#packages" class="btn btn-outline-light">Explore Packages</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hero-slide" data-slide="2">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        data-fallback-src="../assets/images/hero-3.png" alt="Private Bridal Trial Lounge" class="hero-slide__bg" />
+      <div class="hero-slide__scrim"></div>
+      <div class="container-wide hero-slide__content">
+        <span class="hero-eyebrow">1-On-1 Studio Consultations</span>
+        <h2 class="hero-title">Reserve Your Private Bridal Trial Session</h2>
+        <p class="hero-subtitle">
+          Preview your complete jewelry, saree drape, and makeup palette with Senior Artist Aruna before your wedding
+          day.
+        </p>
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-outline-light" data-open-booking="Bridal Trial Consultation"
+            data-price="₹4,500">
+            Reserve Trial Slot
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 60x60px Circular Thumbnail Pagination -->
+    <div class="hero-pagination" aria-label="Hero slide selector">
+      <button type="button" class="hero-dot-btn is-active" data-goto-slide="0" aria-label="Slide 1">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          data-fallback-src="../assets/images/hero-1.png" alt="" />
+        <span class="hero-dot-btn__num">01</span>
+      </button>
+      <button type="button" class="hero-dot-btn" data-goto-slide="1" aria-label="Slide 2">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          data-fallback-src="../assets/images/hero-2.png" alt="" />
+        <span class="hero-dot-btn__num">02</span>
+      </button>
+      <button type="button" class="hero-dot-btn" data-goto-slide="2" aria-label="Slide 3">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          data-fallback-src="../assets/images/hero-3.png" alt="" />
+        <span class="hero-dot-btn__num">03</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. 4-Column Service Categories -->
+  <section id="services" class="promo-grid-section">
+    <div class="container-wide">
+      <div id="categories-grid" class="promo-grid">
+        <article class="promo-card">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-bridal.png" alt="Royal Bridal Glam" />
+          <div class="promo-card__overlay">
+            <h2 class="promo-card__title">Royal Bridal Glam</h2>
+            <a href="#packages" class="btn btn-white" data-filter-tab="bridal">Explore Slots</a>
+          </div>
+        </article>
+        <article class="promo-card">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-party.png" alt="Sangeet &amp; Party" />
+          <div class="promo-card__overlay">
+            <h2 class="promo-card__title">Sangeet &amp; Party</h2>
+            <a href="#packages" class="btn btn-white" data-filter-tab="party">Explore Slots</a>
+          </div>
+        </article>
+        <article class="promo-card">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-editorial.png" alt="Editorial &amp; Shoot" />
+          <div class="promo-card__overlay">
+            <h2 class="promo-card__title">Editorial &amp; Shoot</h2>
+            <a href="#packages" class="btn btn-white" data-filter-tab="airbrush">Explore Slots</a>
+          </div>
+        </article>
+        <article class="promo-card">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-trial.png" alt="Bridal Trial Lounge" />
+          <div class="promo-card__overlay">
+            <h2 class="promo-card__title">Bridal Trial Lounge</h2>
+            <button type="button" class="btn btn-white" data-open-booking="Bridal Trial Lounge" data-price="₹4,500">
+              Reserve Now
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Tabbed Makeup Packages Carousel (Desktop Tabs + Mobile Separate Sections) -->
+  <section id="packages" class="packages-section">
+    <div class="container-wide">
+      <div class="packages-desktop-view">
+        <div class="tabs-nav" role="tablist" aria-label="Makeup package categories">
+          <button type="button" class="tab-btn is-active" data-tab="bridal" role="tab" aria-selected="true">Bridal
+            Signature</button>
+          <button type="button" class="tab-btn" data-tab="party" role="tab" aria-selected="false">Party &amp;
+            Sangeet</button>
+          <button type="button" class="tab-btn" data-tab="airbrush" role="tab" aria-selected="false">HD &amp;
+            Airbrush</button>
+        </div>
+
+        <div id="packages-grid" class="packages-grid">
+          <!-- Rendered dynamically by home.js -->
+        </div>
+
+        <!-- 65px x 2px Progress Bars -->
+        <div class="carousel-bars" aria-label="Package category pages">
+          <button type="button" class="carousel-bar is-active" data-bar-tab="bridal"
+            aria-label="Bridal Signature"></button>
+          <button type="button" class="carousel-bar" data-bar-tab="party" aria-label="Party and Sangeet"></button>
+          <button type="button" class="carousel-bar" data-bar-tab="airbrush" aria-label="HD and Airbrush"></button>
+        </div>
+      </div>
+
+      <div id="packages-mobile-sections" class="packages-mobile-view" aria-label="Makeup categories">
+        <!-- Separate Bridal Signature, Party & Sangeet, and HD & Airbrush sections rendered on mobile -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4B. Special Marriage Pack ("Wedding Pack" Central Showcase + 5 Ceremonies) -->
+  <section id="marriage-pack" class="marriage-pack-section" aria-label="Marriage Pack">
+    <div class="container-standard">
+      <div id="marriage-pack-root">
+        <!-- Rendered dynamically by home.js from /api/content -->
+      </div>
+    </div>
+  </section>
+
+  <hr class="hairline-divider" />
+
+  <!-- 5. Editorial Marquee Ticker -->
+  <section class="marquee-section" aria-label="Studio promises">
+    <div id="marquee-track" class="marquee-track">
+      <span class="marquee-item">Bespoke Bridal Artistry <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Skin-First Luxury Prep <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Undertone Shade Matching <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Studio &amp; Venue Slots <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Bespoke Bridal Artistry <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Skin-First Luxury Prep <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Undertone Shade Matching <span class="marquee-star" aria-hidden="true">✦</span></span>
+      <span class="marquee-item">Studio &amp; Venue Slots <span class="marquee-star" aria-hidden="true">✦</span></span>
+    </div>
+  </section>
+
+  <!-- 6. Interactive Bridal Lookbook -->
+  <section id="lookbook" class="lookbook-section" aria-label="Curated Bridal Looks">
+    <div class="lookbook-media-stage">
+      <picture id="lookbook-bg-picture" class="lookbook-bg-picture">
+        <img id="lookbook-bg-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          data-fallback-src="../assets/images/lookbook-feature.png" alt="Curated Bridal Look" class="lookbook-bg"
+          loading="lazy" />
+      </picture>
+      <div class="lookbook-scrim"></div>
+
+      <!-- 25x25px Interactive Circular Hotspot Pins -->
+      <div id="lookbook-hotspots-layer">
+        <button type="button" class="hotspot-pin is-active" style="top: 34%; left: 56%;" data-hotspot="hs-eyes"
+          aria-label="Soft Bronze Eyes"></button>
+        <button type="button" class="hotspot-pin" style="top: 49%; left: 61%;" data-hotspot="hs-skin"
+          aria-label="Glass Skin Base"></button>
+        <button type="button" class="hotspot-pin" style="top: 58%; left: 53%;" data-hotspot="hs-lips"
+          aria-label="Rosewood Satin Lip"></button>
+      </div>
+    </div>
+
+    <div class="container-wide lookbook-inner">
+      <div class="lookbook-copy">
+        <h2 id="lookbook-heading" class="section-heading">Curated Looks for You</h2>
+        <p id="lookbook-desc">
+          Tap any focal point on our signature bridal portrait to preview the artistry focus and reserve a matching
+          slot.
+        </p>
+        <a id="lookbook-cta" href="#packages" class="lookbook-see-all">See All Packages</a>
+      </div>
+    </div>
+
+    <!-- Crisp White Horizontal Hotspot Mini-Card -->
+    <div id="hotspot-card" class="hotspot-card">
+      <img id="hotspot-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        data-fallback-src="../assets/images/pkg-1.png" alt="Soft Bronze Eyes" class="hotspot-card__img" />
+      <div class="hotspot-card__info">
+        <div id="hotspot-tag" class="hotspot-card__tag">Signature Eye Focus</div>
+        <div id="hotspot-title" class="hotspot-card__title">Muhurtham Luminous Bridal</div>
+        <div id="hotspot-price" class="hotspot-card__price">₹18,500 &middot; 3.5 hrs</div>
+        <button type="button" id="hotspot-book-btn" class="hotspot-card__btn"
+          data-open-booking="Muhurtham Luminous Bridal" data-price="₹18,500">
+          + Book This Look
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Split Editorial Bridal Showcase -->
+  <section class="split-showcase-section">
+    <div class="container-wide">
+      <h2 class="section-heading">The Bridal Edit</h2>
+      <div id="split-showcase-grid" class="split-showcase-grid">
+        <article class="split-feature-card">
+          <div class="split-feature-card__img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/hero-2.png" alt="Morning Muhurtham Bridal Suite" />
+          </div>
+          <div class="split-feature-bar">
+            <div class="split-feature-bar__left">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                data-fallback-src="../assets/images/pkg-1.png" alt="" class="split-feature-bar__thumb" />
+              <div>
+                <div class="split-feature-bar__title">Morning Muhurtham Suite</div>
+                <div class="split-feature-bar__sub">Saree draping, floral hairstyling &amp; HD base &middot; ₹18,500
+                </div>
+              </div>
+            </div>
+            <button type="button" class="quick-view-black-btn" aria-label="Quick book Morning Muhurtham Suite"
+              data-open-booking="Morning Muhurtham Suite" data-price="₹18,500">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="split-feature-card">
+          <div class="split-feature-card__img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/hero-3.png" alt="Reception Velvet Glam" />
+          </div>
+          <div class="split-feature-bar">
+            <div class="split-feature-bar__left">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                data-fallback-src="../assets/images/pkg-2.png" alt="" class="split-feature-bar__thumb" />
+              <div>
+                <div class="split-feature-bar__title">Reception Velvet Airbrush</div>
+                <div class="split-feature-bar__sub">Sculpted glow, Hollywood waves &amp; touch-up kit &middot; ₹22,000
+                </div>
+              </div>
+            </div>
+            <button type="button" class="quick-view-black-btn" aria-label="Quick book Reception Velvet Airbrush"
+              data-open-booking="Reception Velvet Airbrush" data-price="₹22,000">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Happy Brides (#F7F4EF Warm Cream Surface) -->
+  <section class="testimonials-section" aria-label="Bride reviews">
+    <div class="container-standard">
+      <h2 class="section-heading">Happy Brides</h2>
+      <div id="testimonials-grid" class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-card__top">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3 class="testimonial-card__title">“Skin looked like pure silk for 14 hours.”</h3>
+              <p class="testimonial-card__quote">
+                Aruna matched my olive undertone effortlessly during our trial. Zero flashback in outdoor morning photos
+                and completely weightless.
+              </p>
+              <div class="testimonial-author">Kavya Krishnan</div>
+              <div class="testimonial-verified">Verified Bride &middot; Hyderabad</div>
+            </div>
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/bride-1.png" alt="Kavya bridal portrait"
+              class="testimonial-portrait" />
+          </div>
+          <div class="testimonial-linked">
+            <div class="testimonial-linked__left">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                data-fallback-src="../assets/images/pkg-1.png" alt="" class="testimonial-linked__thumb" />
+              <div>
+                <div class="testimonial-linked__name">Muhurtham Luminous Bridal</div>
+                <div class="testimonial-linked__price"><s>₹21,000</s> ₹18,500</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline-dark" style="height:36px;padding:0 16px;"
+              data-open-booking="Muhurtham Luminous Bridal" data-price="₹18,500">
+              Book Slot
+            </button>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-card__top">
+            <div>
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <h3 class="testimonial-card__title">“Calm, punctual, and softly luminous.”</h3>
+              <p class="testimonial-card__quote">
+                Booking our sangeet and reception slots online was seamless. My sister and I got ready ahead of schedule
+                without feeling rushed.
+              </p>
+              <div class="testimonial-author">Meera Deshmukh</div>
+              <div class="testimonial-verified">Verified Bride &middot; Bengaluru</div>
+            </div>
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/bride-2.png" alt="Meera reception portrait"
+              class="testimonial-portrait" />
+          </div>
+          <div class="testimonial-linked">
+            <div class="testimonial-linked__left">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                data-fallback-src="../assets/images/pkg-2.png" alt="" class="testimonial-linked__thumb" />
+              <div>
+                <div class="testimonial-linked__name">Reception Velvet Airbrush</div>
+                <div class="testimonial-linked__price">₹22,000</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline-dark" style="height:36px;padding:0 16px;"
+              data-open-booking="Reception Velvet Airbrush" data-price="₹22,000">
+              Book Slot
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. From The Journal (3-Column Editorial Grid) -->
+  <section id="journal" class="journal-section">
+    <div class="container-standard">
+      <h2 class="section-heading">From The Journal</h2>
+      <div id="journal-grid" class="journal-grid">
+        <article class="journal-card">
+          <div class="journal-card__img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/journal-1.png" alt="6-Week Bridal Skin Prep Timeline" />
+          </div>
+          <h3 class="journal-card__title">6-Week Bridal Skin Prep Rituals</h3>
+          <div class="journal-card__date">November 18, 2026</div>
+        </article>
+        <article class="journal-card">
+          <div class="journal-card__img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/journal-2.png" alt="Choosing Your Undertone Palette" />
+          </div>
+          <h3 class="journal-card__title">Matching Golds &amp; Rosewoods to Your Tone</h3>
+          <div class="journal-card__date">November 09, 2026</div>
+        </article>
+        <article class="journal-card">
+          <div class="journal-card__img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              data-fallback-src="../assets/images/journal-3.png" alt="Airbrush vs HD Finish" />
+          </div>
+          <h3 class="journal-card__title">Airbrush vs. HD: Which Suits Morning Light?</h3>
+          <div class="journal-card__date">October 27, 2026</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hairline-divider" />
+
+  <!-- 10. Get Inspired Gallery Strip -->
+  <section class="inspired-section">
+    <div class="container-standard">
+      <h2 class="section-heading">Get Inspired</h2>
+      <div id="inspired-grid" class="inspired-grid">
+        <div class="inspired-item"><img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-bridal.png" alt="Bridal gallery 1" /></div>
+        <div class="inspired-item"><img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/pkg-1.png" alt="Bridal gallery 2" /></div>
+        <div class="inspired-item"><img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-party.png" alt="Bridal gallery 3" /></div>
+        <div class="inspired-item"><img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/pkg-2.png" alt="Bridal gallery 4" /></div>
+        <div class="inspired-item"><img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-editorial.png" alt="Bridal gallery 5" /></div>
+        <div class="inspired-item"><img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-fallback-src="../assets/images/cat-trial.png" alt="Bridal gallery 6" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Footer (3-Zone Hairline Grid) -->
+  <footer class="site-footer">
+    <div class="container-standard">
+      <div class="footer-top">
+        <a href="./index.html" class="brand-wordmark">
+          <img src="../assets/images/icon-512.png" alt="" class="brand-wordmark__logo" width="46" height="46" />
+          <span class="brand-wordmark__text">
+            <span class="brand-wordmark__title">Aruna's Bridal Bloom</span>
+            <span class="brand-wordmark__sub">Bridal &amp; Editorial Studio</span>
+          </span>
+        </a>
+        <div class="footer-social-list" aria-label="Social channels">
+          <a href="https://www.instagram.com/makover_by_aruna7?jplx=enN6dHRybTNsZGkw" target="_blank"
+            rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/919550201002" target="_blank" rel="noopener noreferrer" class="footer-social-btn"
+            aria-label="WhatsApp">WA</a>
+          <a href="tel:+919550201002" class="footer-social-btn" aria-label="Call +91 95502 01002">TEL</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-middle-wrap">
+      <div class="container-standard footer-middle">
+        <div class="footer-col">
+          <h3 class="footer-col__title">Artist Contact</h3>
+          <ul class="footer-contact-list">
+            <li>Doorstep &amp; Venue Service Only (No Studio Walk-ins)</li>
+            <li><a href="tel:+919550201002">+91 95502 01002</a></li>
+            <li>
+              <a href="https://www.instagram.com/makover_by_aruna7?jplx=enN6dHRybTNsZGkw" target="_blank"
+                rel="noopener noreferrer">
+                Instagram &middot; @makover_by_aruna7 &#8599;
+              </a>
+            </li>
+          </ul>
+          <a href="#packages" class="footer-direction-link">Explore &amp; Book Looks</a>
+        </div>
+
+        <div class="footer-col footer-newsletter">
+          <h3 class="footer-col__title">Subscribe Newsletter</h3>
+          <p class="footer-newsletter__copy">
+            Receive seasonal bridal slot openings, skin-prep guides, and private trial invites.
+          </p>
+          <form id="newsletter-form" class="footer-newsletter__form" novalidate>
+            <input id="newsletter-email" type="email" class="footer-newsletter__input" placeholder="Enter your email"
+              required />
+            <button type="submit" class="footer-newsletter__btn">Subscribe</button>
+          </form>
+          <div id="newsletter-status" class="footer-newsletter__status"></div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Services</h3>
+          <ul class="footer-links">
+            <li><a href="#packages" data-filter-tab="bridal">Bridal Signature</a></li>
+            <li><a href="#marriage-pack">Wedding Pack</a></li>
+            <li><a href="#packages" data-filter-tab="party">Party &amp; Sangeet</a></li>
+            <li><a href="#packages" data-filter-tab="airbrush">HD &amp; Airbrush</a></li>
+            <li><a href="#lookbook">Bridal Lookbook</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col__title">Client Portal</h3>
+          <ul id="footer-client-portal-links" data-journal-href="#journal" class="footer-links">
+            <li><a href="../authentication/login.html">Sign In</a></li>
+            <li><a href="../authentication/register.html">Create Beauty Profile</a></li>
+            <li><a href="#journal">Bridal Journal</a></li>
+            <li><a href="../authentication/login.html">Forgot Password Help</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-standard footer-bottom">
+      <span>&copy; 2026 &ndash; Aruna's Bridal Bloom. All Rights Reserved.</span>
+      <span>Developed By Sharoon</span>
+    </div>
+  </footer>
+
+  <!-- Quick Slot Booking Drawer Modal -->
+  <div id="booking-modal" class="booking-modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="booking-modal-title">
+    <div class="booking-modal">
+      <button type="button" id="close-booking-modal" class="booking-modal__close"
+        aria-label="Close booking dialog">&times;</button>
+      <div class="auth-card__eyebrow" style="margin-bottom:8px;">
+        <span style="color:var(--color-accent-gold);">✦</span>
+        <span>Reserve Makeup Slot</span>
+      </div>
+      <h2 id="booking-modal-title" class="booking-modal__title">Muhurtham Luminous Bridal</h2>
+      <p id="booking-modal__meta" class="booking-modal__meta">Home / Doorstep or Event Venue &middot; ₹18,500</p>
+
+      <div id="home-booking-widget-root"></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app-config.js"></script>
+  <script src="../assets/js/pwa-install.js"></script>
+  <script src="../assets/js/session-ui.js"></script>
+  <script src="../assets/js/booking-widget.js"></script>
+  <script src="../assets/js/site-search.js"></script>
+  <script src="./home.js"></script>
+</body>
+
+</html>
