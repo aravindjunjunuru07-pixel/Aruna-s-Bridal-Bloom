@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/backend/app.py" }
+  ],
   "redirects": [
     { "source": "/", "destination": "/home/index.html", "permanent": true },
     { "source": "/home", "destination": "/home/index.html", "permanent": true },
